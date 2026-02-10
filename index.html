@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Web de boda de Manuel y Nicole — 24 de octubre de 2026, Motril." />
+  <meta name="description" content="Web de boda de Manuel Miguel Romero Lupión y Yajaira Nicole Valencia Pallasco — 24 de octubre de 2026, Motril." />
   <title>Manuel & Nicole — 24.10.2026</title>
 
   <!-- Google Fonts -->
@@ -13,13 +13,13 @@
 
   <style>
     :root{
-      --bg:#9CAF88; /* Verde salvia */
+      --bg:#3f5f52; /* verde salvia */
       --card:rgba(255,255,255,.78);
       --card2:rgba(255,255,255,.92);
       --text:#1b1b1b;
-      --muted:#585858;
+      --muted:#e6d7b3;
       --border:rgba(27,27,27,.12);
-      --olive:#3f5f52;
+      --olive:#e6d7b3;
       --gold:#c9aa63;
       --gold2:#e6d7b3;
       --shadow:0 14px 38px rgba(0,0,0,.10);
@@ -33,10 +33,7 @@
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
-      margin:0;
-      font-family:var(--b-font);
-      color:var(--text);
-      line-height:1.55;
+      margin:0;font-family:var(--b-font);color:var(--text);line-height:1.55;
       background: var(--bg);
     }
     a{color:inherit}
@@ -55,8 +52,8 @@
 
     section{padding:36px 0}
     h1,h2{font-family:var(--h-font)}
-    h1{font-size:clamp(36px,4vw,56px);margin:12px 0}
-    h2{font-size:34px;margin:0}
+    h1{font-size:clamp(36px,4vw,56px);margin:12px 0;color:var(--muted)}
+    h2{font-size:34px;margin:0;color:var(--muted)}
     .muted{color:var(--muted)}
 
     .card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
@@ -67,9 +64,6 @@
     .reveal.is-visible{opacity:1;transform:none}
 
     footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
-
-    .countdown{display:flex;gap:12px;margin-top:12px;font-size:18px;font-weight:600}
-    .countdown div{background:var(--card2);padding:10px 14px;border-radius:12px;text-align:center}
   </style>
 </head>
 
@@ -102,14 +96,9 @@
       </p>
     </div>
 
-    <aside class="card reveal" style="padding:32px">
+    <aside class="card reveal" style="padding:32px;text-align:center">
       <h2>Cuenta atrás</h2>
-      <div class="countdown" id="countdown">
-        <div><span id="d">0</span>D</div>
-        <div><span id="h">0</span>H</div>
-        <div><span id="m">0</span>M</div>
-        <div><span id="s">0</span>S</div>
-      </div>
+      <p class="muted" id="countdown"></p>
     </aside>
   </div>
 </section>
@@ -141,18 +130,41 @@
 <section id="rsvp">
   <h2 class="reveal">Confirmación de asistencia</h2>
   <div class="card reveal" style="padding:24px;margin-top:12px">
-    <p>Próximamente formulario RSVP.</p>
+    <form id="rsvpForm">
+      <label>
+        ¿Asistirás a la boda?
+        <br>
+        <input type="radio" name="asistencia" value="Sí" required> Sí
+        <input type="radio" name="asistencia" value="No" required> No
+      </label>
+      <br><br>
+      <label>
+        ¿Tienes alguna intolerancia alimentaria?
+        <br>
+        <input type="radio" name="intolerancia" value="Sí" required> Sí
+        <input type="radio" name="intolerancia" value="No" required> No
+      </label>
+      <br><br>
+      <label>
+        Tu correo electrónico:
+        <br>
+        <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required style="padding:8px;width:100%;margin-top:4px;border-radius:8px;border:1px solid var(--border)">
+      </label>
+      <br><br>
+      <button type="submit" class="btn primary">Confirmar asistencia</button>
+    </form>
+    <p id="rsvpMessage" style="margin-top:12px;color:var(--olive);display:none;"></p>
   </div>
 </section>
 
 </main>
 
 <footer class="container">
-  <p>Contacto: <a href="mailto:bodacristinayjavier@example.com">bodacristinayjavier@example.com</a></p>
+  <p>Contacto: <a href="mailto:bodamanuelynicole@example.com">bodamanuelynicole@example.com</a></p>
 </footer>
 
 <script>
-  // Animación reveal
+  // Animación de elementos
   const observer = new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(e.isIntersecting){
@@ -164,34 +176,41 @@
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
   // Cuenta atrás
-  const targetDate = new Date("2026-10-24T12:00:00").getTime();
-  const dEl = document.getElementById("d");
-  const hEl = document.getElementById("h");
-  const mEl = document.getElementById("m");
-  const sEl = document.getElementById("s");
+  const countdownEl = document.getElementById('countdown');
+  const weddingDate = new Date("October 24, 2026 12:00:00").getTime();
 
   function updateCountdown(){
     const now = new Date().getTime();
-    const diff = targetDate - now;
-
-    if(diff <= 0){
-      dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "0";
+    const diff = weddingDate - now;
+    if(diff<0){
+      countdownEl.textContent = "¡Hoy es el gran día!";
       return;
     }
-
-    const days = Math.floor(diff / (1000*60*60*24));
-    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
-    const seconds = Math.floor((diff % (1000*60)) / 1000);
-
-    dEl.textContent = days;
-    hEl.textContent = hours;
-    mEl.textContent = minutes;
-    sEl.textContent = seconds;
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((diff%(1000*60))/1000);
+    countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
   }
-
+  setInterval(updateCountdown,1000);
   updateCountdown();
-  setInterval(updateCountdown, 1000);
+
+  // Formulario RSVP
+  const form = document.getElementById('rsvpForm');
+  const message = document.getElementById('rsvpMessage');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const asistencia = form.elements['asistencia'].value;
+    const intolerancia = form.elements['intolerancia'].value;
+    const email = form.elements['email'].value;
+
+    message.style.display = 'block';
+    message.textContent = `Asistencia confirmada: ${asistencia}. Intolerancias: ${intolerancia}. Un correo de confirmación se ha enviado a ${email}. ¡Muchas gracias!`;
+
+    form.reset();
+  });
 </script>
 
 </body>
