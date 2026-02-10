@@ -13,18 +13,21 @@
 
   <style>
     :root{
-      --bg:#eef3ee; /* verde salvia */
-      --card:rgba(255,255,255,.85);
-      --card2:rgba(255,255,255,.95);
+      --bg:#9CAF88; /* Verde salvia */
+      --card:rgba(255,255,255,.78);
+      --card2:rgba(255,255,255,.92);
       --text:#1b1b1b;
-      --muted:#5f6b63;
+      --muted:#585858;
       --border:rgba(27,27,27,.12);
       --olive:#3f5f52;
       --gold:#c9aa63;
+      --gold2:#e6d7b3;
       --shadow:0 14px 38px rgba(0,0,0,.10);
+      --shadow2:0 8px 22px rgba(0,0,0,.08);
       --radius:18px;
       --h-font:"Cormorant Garamond",serif;
       --b-font:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      --focus:0 0 0 4px rgba(201,170,99,.30);
     }
 
     *{box-sizing:border-box}
@@ -34,100 +37,39 @@
       font-family:var(--b-font);
       color:var(--text);
       line-height:1.55;
-      background:
-        radial-gradient(900px 500px at 12% 18%, rgba(63,95,82,.15), transparent 55%),
-        radial-gradient(900px 500px at 88% 22%, rgba(201,170,99,.18), transparent 55%),
-        var(--bg);
+      background: var(--bg);
     }
-
     a{color:inherit}
     img{max-width:100%;display:block}
 
-    .nav{
-      position:sticky;top:0;z-index:1000;
-      background:rgba(238,243,238,.95);
-      border-bottom:1px solid var(--border)
-    }
-    .nav-inner{
-      max-width:1120px;margin:auto;padding:10px 16px;
-      display:flex;gap:12px;align-items:center
-    }
+    .nav{position:sticky;top:0;z-index:1000;background:rgba(251,250,247,.9);border-bottom:1px solid var(--border)}
+    .nav-inner{max-width:1120px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
     .brand strong{font-family:var(--h-font);font-size:18px}
     .brand span{font-size:12px;color:var(--muted)}
     .nav-links{display:flex;gap:10px;overflow:auto}
-    .nav-links a{
-      text-decoration:none;padding:8px 10px;border-radius:999px;
-      font-size:13px;color:var(--muted)
-    }
-    .nav-links a:hover{background:rgba(63,95,82,.15);color:var(--text)}
-    .btn{
-      border:1px solid var(--border);
-      background:var(--card2);
-      padding:10px 14px;border-radius:999px;cursor:pointer
-    }
-    .btn.primary{
-      background:linear-gradient(135deg,rgba(63,95,82,.25),rgba(201,170,99,.25))
-    }
-
+    .nav-links a{text-decoration:none;padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+    .nav-links a:hover{background:rgba(201,170,99,.15);color:var(--text)}
+    .btn{border:1px solid var(--border);background:var(--card2);padding:10px 14px;border-radius:999px;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,rgba(63,95,82,.18),rgba(201,170,99,.18))}
     .container{max-width:1120px;margin:auto;padding:0 16px}
-    section{padding:36px 0}
 
+    section{padding:36px 0}
     h1,h2{font-family:var(--h-font)}
     h1{font-size:clamp(36px,4vw,56px);margin:12px 0}
     h2{font-size:34px;margin:0}
     .muted{color:var(--muted)}
 
-    .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:18px;
-      box-shadow:var(--shadow)
-    }
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 
-    .hero-grid{
-      display:grid;grid-template-columns:1.3fr .7fr;gap:18px
-    }
-    @media(max-width:900px){
-      .hero-grid{grid-template-columns:1fr}
-    }
+    .reveal{opacity:0;transform:translateY(10px);transition:.5s}
+    .reveal.is-visible{opacity:1;transform:none}
 
-    .reveal{
-      opacity:0;transform:translateY(10px);
-      transition:.5s
-    }
-    .reveal.is-visible{
-      opacity:1;transform:none
-    }
+    footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
 
-    .countdown{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:12px;
-      margin-top:12px;
-      text-align:center
-    }
-    .countdown div{
-      background:var(--card2);
-      border-radius:14px;
-      padding:12px
-    }
-    .countdown strong{
-      font-size:26px;
-      font-family:var(--h-font)
-    }
-    .countdown span{
-      display:block;
-      font-size:12px;
-      color:var(--muted)
-    }
-
-    footer{
-      padding:40px 0;
-      color:var(--muted);
-      font-size:13px;
-      border-top:1px solid var(--border);
-      margin-top:40px
-    }
+    .countdown{display:flex;gap:12px;margin-top:12px;font-size:18px;font-weight:600}
+    .countdown div{background:var(--card2);padding:10px 14px;border-radius:12px;text-align:center}
   </style>
 </head>
 
@@ -137,7 +79,7 @@
   <div class="nav-inner">
     <div class="brand">
       <strong>Manuel & Nicole</strong>
-      <span>24 de octubre de 2026 · Motril</span>
+      <span>24 de Octubre de 2026 · Motril</span>
     </div>
     <nav class="nav-links">
       <a href="#historia">Historia</a>
@@ -162,13 +104,12 @@
 
     <aside class="card reveal" style="padding:32px">
       <h2>Cuenta atrás</h2>
-      <div id="countdown" class="countdown">
-        <div><strong id="d">–</strong><span>Días</span></div>
-        <div><strong id="h">–</strong><span>Horas</span></div>
-        <div><strong id="m">–</strong><span>Min</span></div>
-        <div><strong id="s">–</strong><span>Seg</span></div>
+      <div class="countdown" id="countdown">
+        <div><span id="d">0</span>D</div>
+        <div><span id="h">0</span>H</div>
+        <div><span id="m">0</span>M</div>
+        <div><span id="s">0</span>S</div>
       </div>
-      <p id="countdownMsg" class="muted"></p>
     </aside>
   </div>
 </section>
@@ -177,7 +118,7 @@
   <h2 class="reveal">Nuestra historia</h2>
   <div class="card reveal" style="padding:24px;margin-top:12px">
     <p>
-      Esta bonita historia de amor nació el <b>6 de enero de 2020</b>...
+      Esta bonita historia de amor nació el <b>6 de Enero de 2020</b>...
     </p>
   </div>
 </section>
@@ -207,11 +148,11 @@
 </main>
 
 <footer class="container">
-  <p>Contacto: <a href="mailto:bodamanuelnicole@example.com">bodamanuelnicole@example.com</a></p>
+  <p>Contacto: <a href="mailto:bodacristinayjavier@example.com">bodacristinayjavier@example.com</a></p>
 </footer>
 
 <script>
-  // Reveal on scroll
+  // Animación reveal
   const observer = new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(e.isIntersecting){
@@ -222,30 +163,35 @@
   },{threshold:0.12});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
-  // Countdown
+  // Cuenta atrás
   const targetDate = new Date("2026-10-24T12:00:00").getTime();
+  const dEl = document.getElementById("d");
+  const hEl = document.getElementById("h");
+  const mEl = document.getElementById("m");
+  const sEl = document.getElementById("s");
 
-  const d = document.getElementById("d");
-  const h = document.getElementById("h");
-  const m = document.getElementById("m");
-  const s = document.getElementById("s");
-  const msg = document.getElementById("countdownMsg");
-
-  setInterval(()=>{
+  function updateCountdown(){
     const now = new Date().getTime();
     const diff = targetDate - now;
 
     if(diff <= 0){
-      d.textContent = h.textContent = m.textContent = s.textContent = "0";
-      msg.textContent = "¡Hoy es el gran día! 💍";
+      dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "0";
       return;
     }
 
-    d.textContent = Math.floor(diff / (1000*60*60*24));
-    h.textContent = Math.floor((diff / (1000*60*60)) % 24);
-    m.textContent = Math.floor((diff / (1000*60)) % 60);
-    s.textContent = Math.floor((diff / 1000) % 60);
-  },1000);
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    dEl.textContent = days;
+    hEl.textContent = hours;
+    mEl.textContent = minutes;
+    sEl.textContent = seconds;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 </script>
 
 </body>
